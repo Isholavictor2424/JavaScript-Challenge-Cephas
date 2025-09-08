@@ -42,7 +42,9 @@ function addTransaction(customerID, type, amount) {
     newTransaction.push({ id: Math.random(), customerID, type, amount });
 }
 
-
+function countTransaction() {
+    return newTransaction.length;
+}
 
 const transactionHistory = [
     { accountNumber: "1234567890", transactions: [{ type: "deposit", amount: 2000, date: "2023-01-15" }] },
@@ -73,6 +75,7 @@ console.log(newTransaction)
 
 for (i in newTransaction){
     console.log(newTransaction[i]);
-    
 }
+
+console.log(countTransaction())
 
