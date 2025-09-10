@@ -16,7 +16,7 @@ function subNuber(a, b) {
 
 const customerData = [
     { id: Math.random(), customerID: 1, name: "John Doe", accountNumber: "1234567890", balance: 5000 },
-    { id: Math.random(), customerID: 2, name: "Jane Smith", accountNumber: "0987654321", balance: 7500 },
+    { id: Math.random(), customerID: 2, name: "Jane Smith", accountNumber: "0987654321", balance: 17500 },
     { id: Math.random(), customerID: 3, name: "Alice Johnson", accountNumber: "1122334455", balance: 3000 },
 ];
 
@@ -137,7 +137,89 @@ getCurrentBalance(1)
 deposit(3, 3000)
 
 createTransaction(1, "withdrawal", 2000)
+createTransaction(1, "deposit", 4000)
+createTransaction(1, "deposit", 1000)
 console.log('dddddddddddddddd',newTransaction)
 
-console.log('aaaaaaaaaa',getTransactionByCustomerID(1))
 
+
+console.log('aaaaaaaaaa',getTransactionByCustomerID(2))
+
+// day 4 loop
+console.log('class 4')
+
+for (i in customerData){
+    main = customerData[i].balance
+    console.log(main)
+}
+
+function calcDeposit(customerID){
+    let total = 0
+    for (i in newTransaction){
+        if (newTransaction[i].type === 'deposit' && newTransaction[i].customerID === customerID){
+            total += newTransaction[i].amount
+        }
+    }
+    console.log(total);
+}
+console.log(newTransaction);
+calcDeposit(1)
+
+function calcWithdrawal(customerID){
+    let total = 0
+    for (i in newTransaction){
+        if(newTransaction[i].type === 'withdrawal' && newTransaction[i].customerID === customerID){
+            total += newTransaction[i].amount
+        }
+    }
+    console.log(total);
+}
+
+function status (customerID){
+    for (i in customerData){
+        if (customerData[i].customerID === customerID && customerData[i].balance > 10000){
+            console.log(`${customerData[i].name} is a rich customer`)
+        } else if (customerData[i].customerID === customerID && customerData[i].balance < 10000){
+            console.log(`${customerData[i].name} is a poor customer`)
+    }
+}}
+
+function handleNetBal(customerID){
+    totaldeposit = 0
+    totalwithdrawal = 0
+    netbal = 0
+    for (i in newTransaction){
+        if (newTransaction[i].type === 'deposit' && newTransaction[i].customerID === customerID){
+            totaldeposit += newTransaction[i].amount
+            console.log(totaldeposit)
+        } else if (newTransaction[i].type === 'withdrawal' && newTransaction[i].customerID === customerID){
+            totalwithdrawal += newTransaction[i].amount
+            console.log(totalwithdrawal)
+        }
+    }
+    netbal = totalwithdrawal - totaldeposit
+    return console.log('net balance is', netbal)
+}
+
+function custBalance(){
+    output = []
+    customerData.map((data)=> {
+        output.push({balance: data.balance})
+        
+    })
+    return console.log({output})
+}
+
+createTransaction(2, "withdrawal", 5000)
+createTransaction(2, "withdrawal", 3000)
+createTransaction(2, "withdrawal", 2000)
+// console.log('nnnnnnnnnnnnnnnn',newTransaction)
+calcWithdrawal(2)
+console.log('oya na')
+handleNetBal(2)
+
+console.log('qqqqqqqqqqq',customerData)
+
+status(1)
+
+custBalance()
