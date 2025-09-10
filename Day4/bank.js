@@ -1,0 +1,143 @@
+
+
+const bankName = "Deprovic microfinance Bank";
+
+function greetCustomer(name) {
+    return `Welcome to ${bankName}, ${name}!`;
+}
+
+function addNumber(a, b) {
+    return a + b;
+}
+
+function subNuber(a, b) {
+    return a - b;
+}
+
+const customerData = [
+    { id: Math.random(), customerID: 1, name: "John Doe", accountNumber: "1234567890", balance: 5000 },
+    { id: Math.random(), customerID: 2, name: "Jane Smith", accountNumber: "0987654321", balance: 7500 },
+    { id: Math.random(), customerID: 3, name: "Alice Johnson", accountNumber: "1122334455", balance: 3000 },
+];
+
+function addCustomer(id, name, accountNumber, balance) {
+    customerData.push({ id, name, accountNumber, balance });
+}
+
+function customerNames() {
+    return customerData.map(customer => customer.name);
+}
+
+function deposit (customerID, amount){
+   const call = customerData.find((lookup) => lookup.customerID === customerID)
+   if (amount <= 0){
+    return console.log('invalid amount')
+   }else if (call) {
+    sum = call.balance + amount
+    console.log(object = { ...call, balance: sum })
+   }
+   
+}
+
+function withdrawal (customerID, amount){
+    const call = customerData.find(lookup => lookup.customerID === customerID)
+    remove = call.balance - amount
+    if (remove < 0){
+        return console.log('Add more ')
+    }else if (remove < amount){
+        return console.log('insufficient balance')
+    }
+
+    console.log(remove)
+}
+
+const findCustomer = (cutId) => {
+    let customer = {}
+    customerData.map((data) => {
+        if (data.customerID === cutId) {
+            customer = data
+            return console.log('customer details', customer)
+
+        }
+    })
+};
+
+function updateTransaction(customerID, type, amount) {
+    const update = newTransaction.find((lookup) => lookup.customerID === customerID)
+    update.type = type
+    update.amount = amount
+    return update
+}
+
+function addTransaction(customerID, type, amount) {
+    newTransaction.push({ id: Math.random(), customerID, type, amount });
+}
+
+function createTransaction(customerID, type, amount) {
+    newTransaction.push({ id: Math.random(), customerID, type, amount });
+}
+
+function getTransactionByCustomerID(customerID) {
+    return newTransaction.filter(transactions => transactions.customerID === customerID);
+    
+}
+
+function countTransaction() {
+    return newTransaction.length;
+}
+
+const transactionHistory = [
+    { accountNumber: "1234567890", transactions: [{ type: "deposit", amount: 2000, date: "2023-01-15" }] },
+    { accountNumber: "0987654321", transactions: [{ type: 'withdrawal', amount: 1500, date: '2023-02-20' }] },
+    { accountNumber: "1122334455", transactions: [{ type: 'deposit', amount: 1000, date: '2023-03-10' }] }
+];
+
+const newTransaction = [
+    {id : Math.random(), customerID:1, type: "deposit", amount: 3000},
+    {id : Math.random(), customerID:2, type: "withdrawal", amount: 2000},
+    {id : Math.random(), customerID:3, type: "deposit", amount: 1500},
+]
+
+function getCurrentBalance(customerID){
+    customerData.map((data) => {
+        if(data.customerID === customerID){
+            console.log("Current balance:", data.balance)
+        }
+    })
+}
+
+for (i in newTransaction){
+    console.log(newTransaction[i]);
+}
+
+console.log(greetCustomer("Emily Davis"));
+console.log(addNumber(10, 20));
+console.log(subNuber(30, 15));
+
+addCustomer(Math.random(), "Emily Davis", "5566778899", 6000);
+console.log(customerData);
+
+console.log(customerNames())
+
+findCustomer(1)
+
+console.log(addTransaction(4, "deposit", 4000));
+console.log(newTransaction)
+
+console.log(countTransaction())
+
+withdrawal(2, 8000)
+
+console.log(newTransaction)
+updateTransaction(2, "deposit", 2121)
+console.log(newTransaction)
+
+getCurrentBalance(1)
+
+deposit(3, 3000)
+
+createTransaction(1, "withdrawal", 2000)
+console.log('dddddddddddddddd',newTransaction)
+
+console.log('aaaaaaaaaa',getTransactionByCustomerID(1))
+
