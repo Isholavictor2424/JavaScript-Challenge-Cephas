@@ -1,225 +1,212 @@
+// === Bank System ===
 
+// --- Day 1 & 2 Functions ---
+const bankName = "Deprovic Microfinance Bank";
 
-const bankName = "Deprovic microfinance Bank";
-
+// Basic utility functions
 function greetCustomer(name) {
-    return `Welcome to ${bankName}, ${name}!`;
+  return `Welcome to ${bankName}, ${name}!`;
 }
 
-function addNumber(a, b) {
-    return a + b;
+function addNumbers(a, b) {
+  return a + b;
 }
 
-function subNuber(a, b) {
-    return a - b;
+function subtractNumbers(a, b) {
+  return a - b;
 }
 
+// Customer Data
 const customerData = [
-    { id: Math.random(), customerID: 1, name: "John Doe", accountNumber: "1234567890", balance: 5000 },
-    { id: Math.random(), customerID: 2, name: "Jane Smith", accountNumber: "0987654321", balance: 17500 },
-    { id: Math.random(), customerID: 3, name: "Alice Johnson", accountNumber: "1122334455", balance: 3000 },
+  { id: Math.random(), customerID: 1, name: "John Doe", accountNumber: "1234567890", balance: 5000 },
+  { id: Math.random(), customerID: 2, name: "Jane Smith", accountNumber: "0987654321", balance: 17500 },
+  { id: Math.random(), customerID: 3, name: "Alice Johnson", accountNumber: "1122334455", balance: 3000 },
 ];
 
-function addCustomer(id, name, accountNumber, balance) {
-    customerData.push({ id, name, accountNumber, balance });
+// Add a new customer
+function addCustomer(customerID, name, accountNumber, balance) {
+  customerData.push({ id: Math.random(), customerID, name, accountNumber, balance });
 }
 
-function customerNames() {
-    return customerData.map(customer => customer.name);
+// Get all customer names
+function getCustomerNames() {
+  return customerData.map(customer => customer.name);
 }
 
-function deposit (customerID, amount){
-   const call = customerData.find((lookup) => lookup.customerID === customerID)
-   if (amount <= 0){
-    return console.log('invalid amount')
-   }else if (call) {
-    sum = call.balance + amount
-    console.log(object = { ...call, balance: sum })
-   }
-   
+// Find a customer by ID
+function findCustomer(customerID) {
+  const customer = customerData.find(c => c.customerID === customerID);
+  if (customer) {
+    console.log("Customer details:", customer);
+    return customer;
+  } else {
+    console.log("Customer not found.");
+    return null;
+  }
 }
 
-function withdrawal (customerID, amount){
-    const call = customerData.find(lookup => lookup.customerID === customerID)
-    remove = call.balance - amount
-    if (remove < 0){
-        return console.log('Add more ')
-    }else if (remove < amount){
-        return console.log('insufficient balance')
-    }
+// --- Transactions ---
+const transactionHistory = [
+  { accountNumber: "1234567890", transactions: [{ type: "deposit", amount: 2000, date: "2023-01-15" }] },
+  { accountNumber: "0987654321", transactions: [{ type: "withdrawal", amount: 1500, date: "2023-02-20" }] },
+  { accountNumber: "1122334455", transactions: [{ type: "deposit", amount: 1000, date: "2023-03-10" }] },
+];
 
-    console.log(remove)
-}
-
-const findCustomer = (cutId) => {
-    let customer = {}
-    customerData.map((data) => {
-        if (data.customerID === cutId) {
-            customer = data
-            return console.log('customer details', customer)
-
-        }
-    })
-};
-
-function updateTransaction(customerID, type, amount) {
-    const update = newTransaction.find((lookup) => lookup.customerID === customerID)
-    update.type = type
-    update.amount = amount
-    return update
-}
+const newTransactions = [
+  { id: Math.random(), customerID: 1, type: "deposit", amount: 3000 },
+  { id: Math.random(), customerID: 2, type: "withdrawal", amount: 2000 },
+  { id: Math.random(), customerID: 3, type: "deposit", amount: 1500 },
+];
 
 function addTransaction(customerID, type, amount) {
-    newTransaction.push({ id: Math.random(), customerID, type, amount });
+  newTransactions.push({ id: Math.random(), customerID, type, amount });
 }
 
 function createTransaction(customerID, type, amount) {
-    newTransaction.push({ id: Math.random(), customerID, type, amount });
+  newTransactions.push({ id: Math.random(), customerID, type, amount });
 }
 
 function getTransactionByCustomerID(customerID) {
-    return newTransaction.filter(transactions => transactions.customerID === customerID);
-    
+  return newTransactions.filter(t => t.customerID === customerID);
 }
 
-function countTransaction() {
-    return newTransaction.length;
+function updateTransaction(customerID, type, amount) {
+  const transaction = newTransactions.find(t => t.customerID === customerID);
+  if (transaction) {
+    transaction.type = type;
+    transaction.amount = amount;
+    console.log("Transaction updated:", transaction);
+    return transaction;
+  } else {
+    console.log("Transaction not found");
+    return null;
+  }
 }
 
-const transactionHistory = [
-    { accountNumber: "1234567890", transactions: [{ type: "deposit", amount: 2000, date: "2023-01-15" }] },
-    { accountNumber: "0987654321", transactions: [{ type: 'withdrawal', amount: 1500, date: '2023-02-20' }] },
-    { accountNumber: "1122334455", transactions: [{ type: 'deposit', amount: 1000, date: '2023-03-10' }] }
-];
-
-const newTransaction = [
-    {id : Math.random(), customerID:1, type: "deposit", amount: 3000},
-    {id : Math.random(), customerID:2, type: "withdrawal", amount: 2000},
-    {id : Math.random(), customerID:3, type: "deposit", amount: 1500},
-]
-
-function getCurrentBalance(customerID){
-    customerData.map((data) => {
-        if(data.customerID === customerID){
-            console.log("Current balance:", data.balance)
-        }
-    })
+function countTransactions() {
+  return newTransactions.length;
 }
 
-for (i in newTransaction){
-    console.log(newTransaction[i]);
+// --- Day 3 Functions (New Features) ---
+function deposit(customerID, amount) {
+  const customer = customerData.find(c => c.customerID === customerID);
+  if (!customer) return console.log("Customer not found");
+  if (amount <= 0) return console.log("Invalid amount");
+
+  customer.balance += amount;
+  console.log("Deposit successful:", customer);
 }
 
+function withdrawal(customerID, amount) {
+  const customer = customerData.find(c => c.customerID === customerID);
+  if (!customer) return console.log("Customer not found");
+
+  const newBalance = customer.balance - amount;
+  if (newBalance < 0) return console.log("Add more funds");
+  if (amount > customer.balance) return console.log("Insufficient balance");
+
+  customer.balance = newBalance;
+  console.log("Withdrawal successful. New balance:", newBalance);
+}
+
+function getCurrentBalance(customerID) {
+  const customer = customerData.find(c => c.customerID === customerID);
+  if (customer) console.log("Current balance:", customer.balance);
+}
+
+// --- Day 4 Functions ---
+function calcDeposit(customerID) {
+  let total = 0;
+  for (const txn of newTransactions) {
+    if (txn.type === "deposit" && txn.customerID === customerID) {
+      total += txn.amount;
+    }
+  }
+  console.log(`Total deposits for Customer ${customerID}:`, total);
+}
+
+function calcWithdrawal(customerID) {
+  let total = 0;
+  for (const txn of newTransactions) {
+    if (txn.type === "withdrawal" && txn.customerID === customerID) {
+      total += txn.amount;
+    }
+  }
+  console.log(`Total withdrawals for Customer ${customerID}:`, total);
+}
+
+function status(customerID) {
+  const customer = customerData.find(c => c.customerID === customerID);
+  if (!customer) return console.log("Customer not found");
+
+  if (customer.balance > 10000) {
+    console.log(`${customer.name} is a rich customer`);
+  } else {
+    console.log(`${customer.name} is a poor customer`);
+  }
+}
+
+function addBonus() {
+  for (let customer of customerData) {
+    if (customer.balance > 10000) {
+      customer.balance += 500;
+      console.log("Bonus added:", customer);
+    }
+  }
+}
+
+function handleNetBal(customerID) {
+  let totalDeposit = 0;
+  let totalWithdrawal = 0;
+
+  for (const txn of newTransactions) {
+    if (txn.customerID === customerID) {
+      if (txn.type === "deposit") totalDeposit += txn.amount;
+      else if (txn.type === "withdrawal") totalWithdrawal += txn.amount;
+    }
+  }
+
+  const netBalance = totalDeposit - totalWithdrawal;
+  console.log(`Net balance for Customer ${customerID}:`, netBalance);
+}
+
+function custBalance() {
+  const output = customerData.map(c => ({ balance: c.balance }));
+  console.log({ output });
+}
+
+// --- Testing & Logs ---
 console.log(greetCustomer("Emily Davis"));
-console.log(addNumber(10, 20));
-console.log(subNuber(30, 15));
+console.log("10 + 20 =", addNumbers(10, 20));
+console.log("30 - 15 =", subtractNumbers(30, 15));
 
-addCustomer(Math.random(), "Emily Davis", "5566778899", 6000);
-console.log(customerData);
+addCustomer(4, "Emily Davis", "5566778899", 6000);
+console.log("All Customers:", customerData);
+console.log("Customer Names:", getCustomerNames());
+findCustomer(1);
 
-console.log(customerNames())
+addTransaction(4, "deposit", 4000);
+console.log("Transactions:", newTransactions);
+console.log("Total Transactions:", countTransactions());
 
-findCustomer(1)
+withdrawal(2, 8000);
+updateTransaction(2, "deposit", 2121);
+getCurrentBalance(1);
+deposit(3, 3000);
 
-console.log(addTransaction(4, "deposit", 4000));
-console.log(newTransaction)
+createTransaction(1, "withdrawal", 2000);
+createTransaction(1, "deposit", 4000);
+createTransaction(1, "deposit", 1000);
 
-console.log(countTransaction())
+console.log("Customer 2 Transactions:", getTransactionByCustomerID(2));
 
-withdrawal(2, 8000)
+// Day 4 Tests
+console.log("=== Day 4 Tests ===");
+customerData.forEach(c => console.log("Balance:", c.balance));
 
-console.log(newTransaction)
-updateTransaction(2, "deposit", 2121)
-console.log(newTransaction)
-
-getCurrentBalance(1)
-
-deposit(3, 3000)
-
-createTransaction(1, "withdrawal", 2000)
-createTransaction(1, "deposit", 4000)
-createTransaction(1, "deposit", 1000)
-console.log('dddddddddddddddd',newTransaction)
-
-
-
-console.log('aaaaaaaaaa',getTransactionByCustomerID(2))
-
-// day 4 loop
-console.log('class 4')
-
-for (i in customerData){
-    main = customerData[i].balance
-    console.log(main)
-}
-
-function calcDeposit(customerID){
-    let total = 0
-    for (i in newTransaction){
-        if (newTransaction[i].type === 'deposit' && newTransaction[i].customerID === customerID){
-            total += newTransaction[i].amount
-        }
-    }
-    console.log(total);
-}
-console.log(newTransaction);
-calcDeposit(1)
-
-function calcWithdrawal(customerID){
-    let total = 0
-    for (i in newTransaction){
-        if(newTransaction[i].type === 'withdrawal' && newTransaction[i].customerID === customerID){
-            total += newTransaction[i].amount
-        }
-    }
-    console.log(total);
-}
-
-function status (customerID){
-    for (i in customerData){
-        if (customerData[i].customerID === customerID && customerData[i].balance > 10000){
-            console.log(`${customerData[i].name} is a rich customer`)
-        } else if (customerData[i].customerID === customerID && customerData[i].balance < 10000){
-            console.log(`${customerData[i].name} is a poor customer`)
-    }
-}}
-
-function handleNetBal(customerID){
-    totaldeposit = 0
-    totalwithdrawal = 0
-    netbal = 0
-    for (i in newTransaction){
-        if (newTransaction[i].type === 'deposit' && newTransaction[i].customerID === customerID){
-            totaldeposit += newTransaction[i].amount
-            console.log(totaldeposit)
-        } else if (newTransaction[i].type === 'withdrawal' && newTransaction[i].customerID === customerID){
-            totalwithdrawal += newTransaction[i].amount
-            console.log(totalwithdrawal)
-        }
-    }
-    netbal = totalwithdrawal - totaldeposit
-    return console.log('net balance is', netbal)
-}
-
-function custBalance(){
-    output = []
-    customerData.map((data)=> {
-        output.push({balance: data.balance})
-        
-    })
-    return console.log({output})
-}
-
-createTransaction(2, "withdrawal", 5000)
-createTransaction(2, "withdrawal", 3000)
-createTransaction(2, "withdrawal", 2000)
-// console.log('nnnnnnnnnnnnnnnn',newTransaction)
-calcWithdrawal(2)
-console.log('oya na')
-handleNetBal(2)
-
-console.log('qqqqqqqqqqq',customerData)
-
-status(1)
-
-custBalance()
+calcDeposit(1);
+calcWithdrawal(2);
+handleNetBal(2);
+status(1);
+custBalance();
+addBonus();
