@@ -124,7 +124,6 @@ function calcDeposit(customerID) {
   }
   console.log(`Total deposits for Customer ${customerID}:`, total);
 }
-
 function calcWithdrawal(customerID) {
   let total = 0;
   for (const txn of newTransactions) {
@@ -145,7 +144,6 @@ function status(customerID) {
     console.log(`${customer.name} is a poor customer`);
   }
 }
-
 function addBonus() {
   for (let customer of customerData) {
     if (customer.balance > 10000) {
@@ -154,7 +152,6 @@ function addBonus() {
     }
   }
 }
-
 function handleNetBal(customerID) {
   let totalDeposit = 0;
   let totalWithdrawal = 0;
@@ -169,7 +166,6 @@ function handleNetBal(customerID) {
   const netBalance = totalDeposit - totalWithdrawal;
   console.log(`Net balance for Customer ${customerID}:`, netBalance);
 }
-
 function custBalance() {
   const output = customerData.map(c => ({ balance: c.balance }));
   console.log({ output });

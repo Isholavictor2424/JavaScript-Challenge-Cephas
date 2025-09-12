@@ -53,9 +53,9 @@ const transactionHistory = [
 ];
 
 const newTransactions = [
-  { id: Math.random(), customerID: 1, type: "deposit", amount: 3000 },
-  { id: Math.random(), customerID: 2, type: "withdrawal", amount: 2000 },
-  { id: Math.random(), customerID: 3, type: "deposit", amount: 1500 },
+  { id: Math.random(), customerID: 1, type: "deposit", amount: 3000, transactionID: generateTransactionID()},
+  { id: Math.random(), customerID: 2, type: "withdrawal", amount: 2000, transactionID: generateTransactionID()},
+  { id: Math.random(), customerID: 3, type: "deposit", amount: 1500, transactionID: generateTransactionID()},
 ];
 
 function addTransaction(customerID, type, amount) {
@@ -210,3 +210,60 @@ handleNetBal(2);
 status(1);
 custBalance();
 addBonus();
+
+
+// day 5
+function addCustomerWithNB(name, balance) {
+  customerData.push({ id: Math.random(), customerID: customerData.length + 1, name, accountNumber: generateAccountNumber(), balance });
+  console.log(customerData)
+}
+function generateTransactionID(){
+    return Math.floor(100000 + Math.random() * 900000).toString();
+}
+
+function removeCustomer(customerID) {
+    const index = customerData.filter((pop) => pop.customerID !== customerID);
+    if (index) {
+        console.log("Customer removed successfully");
+        return index;
+    } else {
+        console.log("Customer not found");
+        return null;
+    }
+   
+}
+
+function generateAccountNumber() {
+  return Math.floor(1000000000 + Math.random() * 9000000000).toString();
+}
+
+function customerSummary(customerID){
+  let summary = {};
+    const customer = customerData.find(c => c.customerID === customerID);
+    if (!customer) return console.log("Customer not found");
+
+    const deposits = newTransactions.filter(t => t.type === 'deposit' && t.customerID === customerID);
+    const withdrawals = newTransactions.filter(t => t.type === 'withdrawal' && t.customerID === customerID);
+
+
+    const totdep = newTransactions.reduce((acc,txn) => acc + txn.amount,0);
+    const totwithdrawl = newTransactions.reduce((acc,txn) => acc + txn.amount,0);
+    summary.name = customer.name;
+    summary.balance = customer.balance;
+    summary.totalDeposits = totdep;
+    summary.totalWithdrawals = totwithdrawl;
+    console.log(summary)
+}
+
+function bankTotalBalance(){
+  const totalbalance = customerData.reduce((acc, customer) => acc + customer.balance,0);
+  console.log('Total Bank Balance:', totalbalance)
+}
+console.log('sssssss', generateAccountNumber());
+addCustomerWithNB("New Customer", 7000);
+console.log(generateTransactionID())
+console.log(newTransactions)
+console.log(customerData)
+console.log('tttt', removeCustomer(1))
+customerSummary(2);
+bankTotalBalance();
